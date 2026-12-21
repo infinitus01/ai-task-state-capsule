@@ -17,6 +17,9 @@ classifiers = [
   "Operating System :: OS Independent",
 ]
 
+[project.optional-dependencies]
+test = ["pytest>=8,<10", "jsonschema>=4.18,<5", "rfc3339-validator==0.1.4"]
+
 [project.scripts]
 task-capsule = "task_state_capsule.cli:main"
 

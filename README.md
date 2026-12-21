@@ -104,7 +104,18 @@ task-capsule verify my-project
 task-capsule --version
 ```
 
-`init` refuses to overwrite a non-empty target directory. `verify` checks the six required files and the manifest's core identity fields; it does **not** claim that repository state, external effects, or scientific conclusions are true.
+`init` refuses to overwrite a non-empty target directory. `verify` checks the six required files and the structure of [the manifest](schemas/STATE_MANIFEST.schema.json). It accepts historical version labels and extension fields. It requires a real UTC date and time with seconds and a final uppercase `Z`. Only `created_at` is parsed as a timestamp. File names must be unique by exact string comparison.
+
+A directory PASS covers the six required paths and the manifest fields. Extra file names are declarations. The CLI checks the syntax of a supplied content digest. Use the ZIP verifier to recompute sealed content and compare the external records. Review the repository state, external effects and research conclusions separately.
+
+Run the regression suite from the repository root with Python 3.10+.
+
+```bash
+python -m pip install ".[test]"
+python -m pytest -q
+```
+
+The test extra enables JSON Schema date-time checks. The installed CLI uses only the Python standard library.
 
 Resume in a new AI session:
 
